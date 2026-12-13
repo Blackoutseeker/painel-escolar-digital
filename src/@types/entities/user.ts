@@ -1,0 +1,14 @@
+import type { UUID, ISODateString } from '../formats'
+import type { UserRole } from '../enums'
+
+export type User = {
+  id: UUID
+  fullName: string
+  cpf: string
+  email: string
+  phoneNumber?: string
+  role: UserRole
+  studentIds?: UUID[]
+  createdAt: ISODateString
+  updatedAt: ISODateString
+}
