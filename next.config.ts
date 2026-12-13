@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
         pathname: '/**'
       }
     ]
+  },
+  env: {
+    FIREBASE_DATABASE_URL: process.env.FIREBASE_DATABASE_URL
   }
 }
 
