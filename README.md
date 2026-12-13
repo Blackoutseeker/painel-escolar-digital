@@ -111,6 +111,39 @@ evolução do sistema: deve considerar a capacidade de ampliação e modernizaç
 
 Existem vários tipos de arquitetura, assim o desenvolvedor deve avaliar os objetivos do projeto para alinhar com aquele que melhor atende a demanda. Acima foram descritos os atributos de qualidade, eles devem ser considerados ao escolher a arquitetura do projeto, pois o impacto causado nesses atributos define todo o funcionamento da aplicação.
 
+---
+
+📝**O que é Integração Contínua?**
+
+Diante da alteração do código do projeto é ativado um sistema de verificação que testa a mudança realizada. Essa prática é chamada de Integração Contínua (CI).
+
+Ou seja, cada parte é testada pelo sistema automatizado assegurando o funcionamento do todo e garantindo a organização do trabalho em equipe. É importante fazer uso dessa prática desde o início, deste modo é possível treinar boas práticas do desenvolvimento de sistema e se preparar para o fluxo do mercado de trabalho que exige colaboração de sistemas já em uso dentro de um time com diversos desenvolvedores com funções distintas..
+
+Além disso, a verificação e testagem de cada etapa da entrega garante que os erros possam ser corrigidos no estágio inicial do projeto e proporcionam maior seguraça ao desenvolvedor iniciante.
+
+Através desse projeto enfatizamos o uso de duas ferramentas complementares:
+
+Barreira de Qualidade e Prevenção de Falhas (ESLint): O processo de yarn lint atua como o principal guardião do repositório. Ele foi integrado às Branch Protection Rules do GitHub como um Status Check obrigatório. Isso significa que a esteira varre o código de toda a equipe em busca de erros de lógica, variáveis não declaradas, tipagens incorretas e falhas estruturais do React/Next.js. Se qualquer anomalia for detectada, a CI barra o Pull Request automaticamente, bloqueando o botão de merge e impedindo que código quebrado infecte a branch main.
+
+Padronização Autônoma e Redução de Atrito (Prettier): O processo do yarn prettier:write age de forma ativa. Em vez de simplesmente rejeitar um código mal formatado (com espaçamentos errados ou classes do Tailwind fora de ordem), a pipeline conserta o código na máquina virtual e faz um commit automático de volta na branch do autor.
+
+\*Passo a passo para realizar a configuração
+
+A configuração da nossa Integração Contínua (CI) foi estruturada de forma modular, dividindo as responsabilidades em dois arquivos YAML distintos dentro do diretório .github/workflows/: o eslint.yml (workflow principal) e o prettier.yml (workflow reutilizável). Essa decisão arquitetural foi tomada para otimizar o processamento em nuvem, garantindo que etapas dependentes só fossem executadas caso a validação primária fosse bem-sucedida.
+
+As principais ações (Actions) e configurações definidas foram:
+
+Gatilhos de Execução (on: push e pull_request para a branch main): Definidos no eslint.yml para garantir que qualquer código submetido à ramificação principal, seja por envio direto (quando permitido) ou via Pull Request, dispare obrigatoriamente a esteira de validação. O prettier.yml utiliza o gatilho on: workflow_call, transformando-o em um script secundário que só pode ser invocado por outro workflow.
+Controle de Permissões (permissions: contents: write): Configurado para elevar os privilégios do fluxo, autorizando o bot do GitHub Actions a reescrever arquivos e realizar commits diretamente no repositório.
+
+Checkout do Repositório (actions/checkout@v4): Utilizado em ambos os jobs para clonar o código-fonte da branch atual para dentro da máquina virtual (runner) do GitHub (Ubuntu-latest). No caso do Prettier, foi configurado com fetch-depth: 0 para garantir acesso completo ao histórico do Git necessário para os commits automáticos.
+Setup do Ambiente Node.js (actions/setup-node@v4): Ação crucial para provisionar o ambiente Node.js na versão 20. Configurada com o parâmetro cache: 'yarn' para reaproveitar módulos cacheados entre execuções, acelerando o tempo de build.
+
+Instalação de Dependências (yarn install --frozen-lockfile): Garante a instalação exata dos pacotes registrados no yarn.lock, prevenindo que versões divergentes quebrem a aplicação no ambiente de CI.
+
+Encadeamento Condicional (needs: eslint-check e uses:): Definido no final do workflow principal. O script diz ao GitHub que o fluxo do Prettier só deve ser chamado se o job de análise estática do ESLint não relatar nenhum erro, poupando minutos de computação caso o código já esteja estruturalmente quebrado.
+Git Auto-Commit (stefanzweifel/git-auto-commit-action@v5): Implementado no workflow do Prettier para capturar os arquivos que foram reformatados em memória e realizar o push (commit automático) de volta para a branch do desenvolvedor com a mensagem "style: aplica formatação automática do Prettier".
+
 ## Tecnologias utilizadas
 
 - **Next.js**: para o desenvolvimento de aplicações web modernas, com renderização do lado do servidor e geração de sites estáticos.
