@@ -8,6 +8,8 @@ export declare global {
 
       RECAPTCHA_SITE_KEY: string
       RECAPTCHA_SECRET_KEY: string
+
+      BEARER_TOKEN: string
     }
   }
 
