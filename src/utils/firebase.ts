@@ -1,7 +1,10 @@
 import type { FirebaseOptions, FirebaseApp } from 'firebase/app'
 import { initializeApp } from 'firebase/app'
 import type { AppCheck } from 'firebase/app-check'
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check'
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from 'firebase/app-check'
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.FIREBASE_API_KEY,
@@ -23,7 +26,7 @@ export const initializeFirebaseAppCheck = (): AppCheck => {
   }
 
   const appCheck: AppCheck = initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(process.env.RECAPTCHA_SITE_KEY),
+    provider: new ReCaptchaEnterpriseProvider(process.env.RECAPTCHA_SITE_KEY),
     isTokenAutoRefreshEnabled: true
   })
 
