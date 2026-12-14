@@ -17,9 +17,9 @@ const firebaseConfig: FirebaseOptions = {
 const app: FirebaseApp = initializeApp(firebaseConfig)
 
 export const initializeFirebaseAppCheck = (): AppCheck => {
-  if (process.env.FIREBASE_APP_CHECK_DEBUG_TOKEN) {
-    self.FIREBASE_APP_CHECK_DEBUG_TOKEN =
-      process.env.FIREBASE_APP_CHECK_DEBUG_TOKEN
+  if (process.env.FIREBASE_APPCHECK_DEBUG_TOKEN) {
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN =
+      process.env.FIREBASE_APPCHECK_DEBUG_TOKEN
   }
 
   const appCheck: AppCheck = initializeAppCheck(app, {
