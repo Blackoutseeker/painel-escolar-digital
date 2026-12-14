@@ -5,6 +5,9 @@ export declare global {
       FIREBASE_PROJECT_ID: string
       FIREBASE_CLIENT_EMAIL: string
       FIREBASE_PRIVATE_KEY: string
+
+      RECAPTCHA_SITE_KEY: string
+      RECAPTCHA_SECRET_KEY: string
     }
   }
 
