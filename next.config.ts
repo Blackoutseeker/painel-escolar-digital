@@ -17,7 +17,9 @@ const nextConfig: NextConfig = {
     FIREBASE_PRIVATE_KEY: process.env.FIREBASE_PRIVATE_KEY,
 
     RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
-    RECAPTCHA_SECRET_KEY: process.env.RECAPTCHA_SECRET_KEY
+    RECAPTCHA_SECRET_KEY: process.env.RECAPTCHA_SECRET_KEY,
+
+    BEARER_TOKEN: process.env.BEARER_TOKEN
   }
 }
 
