@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Roboto, Roboto_Mono as RobotoMono } from 'next/font/google'
 import './globals.css'
 import type { ReactNode } from 'react'
@@ -31,6 +32,11 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${robotoSans.variable} ${robotoMono.variable} h-full antialiased`}
     >
+      <head>
+        <Script
+          src={`https://www.google.com/recaptcha/enterprise.js?render=${process.env.RECAPTCHA_SITE_KEY}`}
+        />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   )
