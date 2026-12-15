@@ -154,6 +154,8 @@ Git Auto-Commit (stefanzweifel/git-auto-commit-action@v5): Implementado no workf
 - **Prettier**: para formatação automática do código, mantendo um estilo consistente em todo o projeto.
 - **Git**: para controle de versão e colaboração no desenvolvimento do projeto. Usando o Git Conventional Commits para padronizar as mensagens de commit, conforme a alteração e seu escopo dentro do projeto.
 
+---
+
 📝**Possíveis Usos da API**
 
 O Painel Escolar Digital apresenta potencial de aplicação em escolas públicas e privadas que buscam melhorar a comunicação com as famílias e organizar as informações relacionadas à vida acadêmica dos estudantes.
