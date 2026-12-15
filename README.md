@@ -154,8 +154,6 @@ Git Auto-Commit (stefanzweifel/git-auto-commit-action@v5): Implementado no workf
 - **Prettier**: para formatação automática do código, mantendo um estilo consistente em todo o projeto.
 - **Git**: para controle de versão e colaboração no desenvolvimento do projeto. Usando o Git Conventional Commits para padronizar as mensagens de commit, conforme a alteração e seu escopo dentro do projeto.
 
----
-
 📝**Possíveis Usos da API**
 
 O Painel Escolar Digital apresenta potencial de aplicação em escolas públicas e privadas que buscam melhorar a comunicação com as famílias e organizar as informações relacionadas à vida acadêmica dos estudantes.
@@ -169,3 +167,215 @@ Essa integração contribuiria para reduzir a fragmentação das informações, 
 Dessa forma, o projeto demonstra como uma solução tecnológica pode contribuir para aproximar a escola da comunidade, apoiar a gestão educacional e facilitar o acesso às informações acadêmicas.
 
 A proposta extensionista está relacionada ao contexto educacional do Cariri cearense, considerando as necessidades de comunicação e integração entre as instituições de ensino e a comunidade escolar.
+
+---
+
+### **Exemplo de uso da API**
+
+Link da documentação da API: https://share.apidog.com/f0fd3feb-0865-4f84-aef4-90464f7523d5
+
+Execute no terminal:
+
+```bash
+yarn dev
+```
+
+Com isso, a API estará disponível localmente em: http://localhost:3000/api/
+
+### 🔐 Autenticação e Segurança (Headers Obrigatórios)
+
+Todas as requisições para a API passam pela validação do **Firebase App Check** antes de acessar o banco de dados.
+
+| Header                | Tipo     |  Obrigatório   | Descrição                                                                |
+| :-------------------- | :------- | :------------: | :----------------------------------------------------------------------- |
+| `Content-Type`        | `string` | Sim (POST/PUT) | Deve ser `application/json`.                                             |
+| `X-Firebase-AppCheck` | `string` |      Sim       | Token gerado pelo cliente Firebase (ou _Debug Token_ em ambiente local). |
+
+---
+
+### 📌 Endpoints Disponíveis
+
+#### 1. Usuários (`/users` e `/users/[id]`)
+
+##### `GET /users`
+
+Retorna a lista de todos os usuários cadastrados (`parent`, `teacher`, `admin`).
+
+##### `POST /users`
+
+Cria um novo usuário no sistema.
+
+- **Body Parameters (`application/json`):**
+
+| Campo         | Tipo     | Obrigatório | Descrição                                               |
+| :------------ | :------- | :---------: | :------------------------------------------------------ |
+| `fullName`    | `string` |     Sim     | Nome completo do usuário.                               |
+| `email`       | `string` |     Sim     | E-mail institucional ou pessoal único.                  |
+| `role`        | `string` |     Sim     | Perfil de acesso: `"parent"`, `"teacher"` ou `"admin"`. |
+| `phoneNumber` | `string` |     Não     | Telefone para contato (ex: `"+55 88 99999-0000"`).      |
+| `avatarUrl`   | `string` |     Não     | URL da foto de perfil.                                  |
+
+- **Exemplo de Requisição:**
+
+```json
+{
+  "fullName": "Mariana Costa Silva",
+  "email": "mariana.costa@email.com",
+  "role": "teacher",
+  "phoneNumber": "+55 88 99888-7766"
+}
+```
+
+- **Resposta (`201 Created`):**
+
+```json
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "fullName": "Mariana Costa Silva",
+  "email": "mariana.costa@email.com",
+  "role": "teacher",
+  "phoneNumber": "+55 88 99888-7766",
+  "createdAt": "2026-12-14T23:30:00.000Z",
+  "updatedAt": "2026-12-14T23:30:00.000Z"
+}
+```
+
+##### `GET /users/[id]` | `PUT /users/[id]` | `DELETE /users/[id]`
+
+Consulta, atualiza ou remove um usuário específico.
+
+- **Path Parameters:**
+
+| Parâmetro | Tipo   | Obrigatório | Descrição                       |
+| :-------- | :----- | :---------: | :------------------------------ |
+| `id`      | `UUID` |     Sim     | Identificador único do usuário. |
+
+---
+
+#### 2. Turmas Escolares (`/schoolClass` e `/schoolClass/[id]`)
+
+##### `GET /schoolClass`
+
+Lista todas as turmas registradas no ano letivo.
+
+##### `POST /schoolClass`
+
+Cadastra uma nova turma escolar.
+
+- **Body Parameters (`application/json`):**
+
+| Campo          | Tipo     | Obrigatório | Descrição                                           |
+| :------------- | :------- | :---------: | :-------------------------------------------------- |
+| `name`         | `string` |     Sim     | Nome identificador da turma (ex: `"8º Ano B"`).     |
+| `gradeLevel`   | `string` |     Sim     | Série ou nível de ensino (ex: `"8th Grade"`).       |
+| `academicYear` | `number` |     Sim     | Ano letivo vigente (ex: `2026`).                    |
+| `shift`        | `string` |     Sim     | Turno: `"morning"`, `"afternoon"` ou `"full_time"`. |
+| `teacherIds`   | `UUID[]` |     Sim     | Lista de UUIDs dos professores vinculados à turma.  |
+
+- **Exemplo de Requisição:**
+
+```json
+{
+  "name": "8º Ano B",
+  "gradeLevel": "8th Grade",
+  "academicYear": 2026,
+  "shift": "morning",
+  "teacherIds": ["550e8400-e29b-41d4-a716-446655440000"]
+}
+```
+
+- **Resposta (`201 Created`):**
+
+```json
+{
+  "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  "name": "8º Ano B",
+  "gradeLevel": "8th Grade",
+  "academicYear": 2026,
+  "shift": "morning",
+  "teacherIds": ["550e8400-e29b-41d4-a716-446655440000"]
+}
+```
+
+##### `GET /schoolClass/[id]` | `PUT /schoolClass/[id]` | `DELETE /schoolClass/[id]`
+
+Consulta, atualiza ou remove uma turma pelo seu `UUID`.
+
+- **Path Parameters:**
+
+| Parâmetro | Tipo   | Obrigatório | Descrição                     |
+| :-------- | :----- | :---------: | :---------------------------- |
+| `id`      | `UUID` |     Sim     | Identificador único da turma. |
+
+---
+
+#### 3. Pais e Responsáveis (`/parents` e `/parents/[id]`)
+
+##### `GET /parents`
+
+Retorna todos os responsáveis legais cadastrados e seus vínculos com estudantes.
+
+##### `POST /parents`
+
+Cadastra um responsável legal vinculado a um ou mais alunos.
+
+- **Body Parameters (`application/json`):**
+
+| Campo          | Tipo     | Obrigatório | Descrição                                                              |
+| :------------- | :------- | :---------: | :--------------------------------------------------------------------- |
+| `fullName`     | `string` |     Sim     | Nome completo do responsável.                                          |
+| `email`        | `string` |     Sim     | E-mail de acesso ao painel.                                            |
+| `studentIds`   | `UUID[]` |     Sim     | Lista de UUIDs dos filhos/dependentes vinculados.                      |
+| `relationship` | `string` |     Não     | Grau de parentesco: `"mother"`, `"father"`, `"guardian"` ou `"other"`. |
+| `phoneNumber`  | `string` |     Não     | Telefone de contato principal.                                         |
+
+- **Exemplo de Requisição:**
+
+```json
+{
+  "fullName": "Carlos Eduardo Ferreira",
+  "email": "carlos.ferreira@email.com",
+  "relationship": "father",
+  "phoneNumber": "+55 88 99123-4567",
+  "studentIds": ["1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed"]
+}
+```
+
+- **Resposta (`201 Created`):**
+
+```json
+{
+  "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "role": "parent",
+  "fullName": "Carlos Eduardo Ferreira",
+  "email": "carlos.ferreira@email.com",
+  "relationship": "father",
+  "phoneNumber": "+55 88 99123-4567",
+  "studentIds": ["1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed"],
+  "createdAt": "2026-12-14T23:35:00.000Z",
+  "updatedAt": "2026-12-14T23:35:00.000Z"
+}
+```
+
+##### `GET /parents/[id]` | `PUT /parents/[id]` | `DELETE /parents/[id]`
+
+Consulta, atualiza os vínculos/dados cadastrais ou remove um responsável específico.
+
+- **Path Parameters:**
+
+| Parâmetro | Tipo   | Obrigatório | Descrição                           |
+| :-------- | :----- | :---------: | :---------------------------------- |
+| `id`      | `UUID` |     Sim     | Identificador único do responsável. |
+
+---
+
+### ⚠️ Códigos de Status e Tratamento de Erros
+
+| Código HTTP                 | Significado                                                | Exemplo de Retorno JSON                                |
+| :-------------------------- | :--------------------------------------------------------- | :----------------------------------------------------- |
+| `200 OK`                    | Requisição concluída com sucesso (`GET`, `PUT`, `DELETE`). | `{ "data": { ... } }`                                  |
+| `201 Created`               | Recurso criado com sucesso (`POST`).                       | `{ "id": "...", ... }`                                 |
+| `400 Bad Request`           | Campos obrigatórios ausentes ou formato inválido.          | `{ "error": "Invalid request payload" }`               |
+| `401 Unauthorized`          | Token `X-Firebase-AppCheck` ausente ou inválido.           | `{ "error": "Unauthorized: Invalid App Check token" }` |
+| `404 Not Found`             | O `UUID` informado não existe no banco de dados.           | `{ "error": "Resource not found" }`                    |
+| `500 Internal Server Error` | Falha interna de comunicação com o Firebase.               | `{ "error": "Internal server error" }`                 |
