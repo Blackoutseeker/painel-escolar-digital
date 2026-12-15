@@ -9,7 +9,7 @@ export const verifyAppCheck = async (request: NextRequest) => {
     if (!appCheckToken) {
       return NextResponse.json(
         { error: 'App Check token missing' },
-        { status: 403 }
+        { status: 401 }
       )
     }
 
