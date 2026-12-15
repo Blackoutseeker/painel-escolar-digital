@@ -3,6 +3,7 @@ import Script from 'next/script'
 import { Roboto, Roboto_Mono as RobotoMono } from 'next/font/google'
 import './globals.css'
 import type { ReactNode } from 'react'
+import FirebaseAppCheck from '@/components/FirebaseAppCheck'
 
 const robotoSans = Roboto({
   variable: '--font-roboto-sans',
@@ -37,7 +38,10 @@ export default function RootLayout({
           src={`https://www.google.com/recaptcha/enterprise.js?render=${process.env.RECAPTCHA_SITE_KEY}`}
         />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <FirebaseAppCheck />
+        {children}
+      </body>
     </html>
   )
 }
