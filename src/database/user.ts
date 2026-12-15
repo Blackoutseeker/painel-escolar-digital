@@ -1,4 +1,3 @@
-
 import type { User } from '@/@types/entities/user'
 import { adminDatabase } from '@/utils/firebaseAdmin'
 

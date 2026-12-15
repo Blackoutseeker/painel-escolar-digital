@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAppCheck } from '@/utils/firebaseAppCheck'
 import type { User } from '@/@types/entities/user'
