@@ -153,3 +153,19 @@ Git Auto-Commit (stefanzweifel/git-auto-commit-action@v5): Implementado no workf
 - **ESLint**: para garantir a qualidade do código e seguir boas práticas de desenvolvimento.
 - **Prettier**: para formatação automática do código, mantendo um estilo consistente em todo o projeto.
 - **Git**: para controle de versão e colaboração no desenvolvimento do projeto. Usando o Git Conventional Commits para padronizar as mensagens de commit, conforme a alteração e seu escopo dentro do projeto.
+
+
+
+📝**Possíveis Usos da API**
+
+O Painel Escolar Digital apresenta potencial de aplicação em escolas públicas e privadas que buscam melhorar a comunicação com as famílias e organizar as informações relacionadas à vida acadêmica dos estudantes.
+
+Na prática, a API poderia ser integrada a sistemas utilizados pelas instituições de ensino para disponibilizar informações sobre notas, frequência, calendário escolar e comunicados institucionais.
+
+Por exemplo, os responsáveis por um estudante poderiam consultar sua frequência e acompanhar informações sobre seu desempenho acadêmico, enquanto professores e coordenadores poderiam utilizar os recursos do sistema para manter registros atualizados e facilitar a comunicação com as famílias.
+
+Essa integração contribuiria para reduzir a fragmentação das informações, diminuir a dependência de processos manuais e proporcionar maior transparência no acompanhamento da trajetória escolar.
+
+Dessa forma, o projeto demonstra como uma solução tecnológica pode contribuir para aproximar a escola da comunidade, apoiar a gestão educacional e facilitar o acesso às informações acadêmicas.
+
+A proposta extensionista está relacionada ao contexto educacional do Cariri cearense, considerando as necessidades de comunicação e integração entre as instituições de ensino e a comunidade escolar.
