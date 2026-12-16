@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { verifyAppCheck } from '@/utils/firebaseAppCheck'
-import type { SchoolClass } from '@/@types/entities/schoolClass'
+import { verifyAppCheck } from '@/utils/firebase-app-check'
+import type { SchoolClass } from '@/@types/entities/school-class'
 import { randomUUID } from 'crypto'
-import { createSchoolClass } from '@/database/schoolClass'
+import { createSchoolClass } from '@/database/school-class'
 
 export async function POST(request: NextRequest) {
   const appCheckError = await verifyAppCheck(request)

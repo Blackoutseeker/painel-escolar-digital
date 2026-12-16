@@ -1,5 +1,5 @@
-import type { SchoolClass } from '@/@types/entities/schoolClass'
-import { adminDatabase } from '@/utils/firebaseAdmin'
+import type { SchoolClass } from '@/@types/entities/school-class'
+import { adminDatabase } from '@/utils/firebase-admin'
 
 export const createSchoolClass = async (
   schoolClass: SchoolClass

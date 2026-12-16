@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { verifyAppCheck } from '@/utils/firebaseAppCheck'
+import { verifyAppCheck } from '@/utils/firebase-app-check'
 import type { User } from '@/@types/entities/user'
 import { randomUUID } from 'crypto'
 import { createUser, getUsers } from '@/database/user'

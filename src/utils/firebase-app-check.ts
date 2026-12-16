@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
-import { adminAppCheck } from './firebaseAdmin'
+import { adminAppCheck } from './firebase-admin'
 
 export const verifyAppCheck = async (request: NextRequest) => {
   try {

@@ -1,5 +1,5 @@
 import type { User } from '@/@types/entities/user'
-import { adminDatabase } from '@/utils/firebaseAdmin'
+import { adminDatabase } from '@/utils/firebase-admin'
 
 export const createUser = async (user: User): Promise<void> => {
   const userRef = adminDatabase.ref(`users/${user.id}`)
