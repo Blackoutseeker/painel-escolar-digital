@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAppCheck } from '@/utils/firebase-app-check'
 import type { User } from '@/@types/entities/user'
-import { getUserById } from '@/database/user'
+import { getUserById, updateUser } from '@/database/user'
 
 export async function GET(
   request: NextRequest,
@@ -32,4 +32,41 @@ export async function GET(
   }
 
   return NextResponse.json(user, { status: 200 })
+}
+
+export async function PUT(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const appCheckError = await verifyAppCheck(request)
+  if (appCheckError) return appCheckError
+
+  const bearerToken: string = process.env.BEARER_TOKEN
+  const authorization: string | null = request.headers.get('Authorization')
+
+  if (!authorization) {
+    return NextResponse.json(
+      { message: 'Missing Authorization header' },
+      { status: 401 }
+    )
+  }
+
+  if (authorization !== `Bearer ${bearerToken}`) {
+    return NextResponse.json({ message: 'Not allowed' }, { status: 403 })
+  }
+
+  const { id: userId } = await params
+  if (!userId) {
+    return NextResponse.json({ message: 'Missing user ID' }, { status: 400 })
+  }
+
+  const user: User | null = await getUserById(userId)
+  if (!user) {
+    return NextResponse.json({ message: 'User not found' }, { status: 404 })
+  }
+
+  const updatedUser = await request.json()
+  await updateUser(userId, updatedUser)
+
+  return new NextResponse(null, { status: 204 })
 }
