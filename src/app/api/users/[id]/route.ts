@@ -3,7 +3,10 @@ import { verifyAppCheck } from '@/utils/firebase-app-check'
 import type { User } from '@/@types/entities/user'
 import { getUserById } from '@/database/user'
 
-export async function GET(request: NextRequest) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
   const appCheckError = await verifyAppCheck(request)
   if (appCheckError) return appCheckError
 
@@ -21,10 +24,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ message: 'Not allowed' }, { status: 403 })
   }
 
-  const userId = request.nextUrl.searchParams.get('id')
-  if (!userId) {
-    return NextResponse.json({ message: 'Missing user ID' }, { status: 400 })
-  }
+  const { id: userId } = await params
 
   const user: User | null = await getUserById(userId)
   if (!user) {
