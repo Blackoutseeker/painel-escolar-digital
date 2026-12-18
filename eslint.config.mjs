@@ -4,6 +4,8 @@ import { FlatCompat } from '@eslint/eslintrc'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
+import jest from 'eslint-plugin-jest'
+import globals from 'globals'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -36,6 +38,24 @@ const eslintConfig = defineConfig([
       'no-console': 'error',
       'no-alert': 'error',
       'prettier/prettier': 'warn'
+    }
+  },
+
+  {
+    files: ['**/*.{test,spec}.{js,jsx,ts,tsx}'],
+    plugins: {
+      jest
+    },
+    languageOptions: {
+      globals: globals.jest
+    },
+    settings: {
+      jest: {
+        version: 'detect'
+      }
+    },
+    rules: {
+      ...jest.configs.recommended.rules
     }
   },
 
