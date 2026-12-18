@@ -2,6 +2,10 @@ export function hasRequiredFields<T extends object>(
   body: unknown,
   requiredFields: (keyof T)[]
 ): body is T {
+  if (!Array.isArray(requiredFields) || requiredFields.length === 0) {
+    return false
+  }
+
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
     return false
   }
