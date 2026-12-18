@@ -34,3 +34,8 @@ jobs:
           commit_message: 'style: format files with Prettier'
           commit_user_name: 'github-actions[bot]'
           commit_user_email: 'github-actions[bot]@users.noreply.github.com'
+
+  trigger-jest-tests:
+    name: Trigger Jest Tests Workflow
+    needs: prettier-check-and-write
+    uses: ./.github/workflows/jest.yml
