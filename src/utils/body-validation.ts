@@ -14,7 +14,8 @@ export function hasRequiredFields<T extends object>(
     return (
       field in body &&
       (body as Record<string, unknown>)[field as string] !== undefined &&
-      (body as Record<string, unknown>)[field as string] !== null
+      (body as Record<string, unknown>)[field as string] !== null &&
+      (body as Record<string, unknown>)[field as string] !== ''
     )
   })
 }
