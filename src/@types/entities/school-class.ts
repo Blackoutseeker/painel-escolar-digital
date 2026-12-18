@@ -8,3 +8,5 @@ export type SchoolClass = {
   shift: 'morning' | 'afternoon' | 'full_time'
   teacherIds: UUID[]
 }
+
+export type CreateSchoolClass = Omit<SchoolClass, 'id' | 'teacherIds'>
