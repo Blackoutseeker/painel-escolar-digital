@@ -14,3 +14,5 @@ export type User = {
 }
 
 export type CreateUser = Omit<User, 'id' | 'createdAt' | 'updatedAt'>
+
+export type UpdateUser = Partial<Omit<User, 'id' | 'createdAt' | 'updatedAt'>>
