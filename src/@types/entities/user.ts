@@ -12,3 +12,5 @@ export type User = {
   createdAt: ISODateString
   updatedAt: ISODateString
 }
+
+export type CreateUser = Omit<User, 'id' | 'createdAt' | 'updatedAt'>
