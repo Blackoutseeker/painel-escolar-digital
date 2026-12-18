@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAppCheck } from '@/utils/firebase-app-check'
-import type { SchoolClass } from '@/@types/entities/school-class'
+import type {
+  CreateSchoolClass,
+  SchoolClass
+} from '@/@types/entities/school-class'
+import { hasRequiredFields } from '@/utils/body-validation'
 import { randomUUID } from 'crypto'
 import { createSchoolClass } from '@/database/school-class'
 
@@ -22,7 +26,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: 'Not allowed' }, { status: 403 })
   }
 
-  const schoolClass: SchoolClass = await request.json()
+  const body = await request.json()
+  const requiredFields: (keyof CreateSchoolClass)[] = [
+    'name',
+    'gradeLevel',
+    'academicYear',
+    'shift'
+  ]
+
+  if (!hasRequiredFields<CreateSchoolClass>(body, requiredFields)) {
+    return NextResponse.json(
+      { message: 'Missing required fields' },
+      { status: 400 }
+    )
+  }
+
+  const schoolClass: SchoolClass = body as SchoolClass
   schoolClass.id = randomUUID()
   await createSchoolClass(schoolClass)
 

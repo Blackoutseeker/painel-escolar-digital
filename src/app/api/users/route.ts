@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAppCheck } from '@/utils/firebase-app-check'
-import type { User } from '@/@types/entities/user'
+import { hasRequiredFields } from '@/utils/body-validation'
+import type { User, CreateUser } from '@/@types/entities/user'
 import { randomUUID } from 'crypto'
 import { createUser, getUsers } from '@/database/user'
 
@@ -45,10 +46,25 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: 'Not allowed' }, { status: 403 })
   }
 
-  const user: User = await request.json()
-  user.id = randomUUID()
+  const body = await request.json()
+  const requiredFields: (keyof CreateUser)[] = [
+    'fullName',
+    'cpf',
+    'email',
+    'role'
+  ]
+
+  if (!hasRequiredFields<CreateUser>(body, requiredFields)) {
+    return NextResponse.json(
+      { message: 'Missing required fields' },
+      { status: 400 }
+    )
+  }
 
   const now = new Date().toISOString()
+
+  const user: User = body as User
+  user.id = randomUUID()
   user.createdAt = now
   user.updatedAt = now
 

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAppCheck } from '@/utils/firebase-app-check'
-import type { User } from '@/@types/entities/user'
+import type { User, UpdateUser } from '@/@types/entities/user'
 import { getUserById, updateUser, deleteUser } from '@/database/user'
+import { hasRequiredFields } from '@/utils/body-validation'
 
 export async function GET(
   request: NextRequest,
@@ -65,7 +66,23 @@ export async function PUT(
     return NextResponse.json({ message: 'User not found' }, { status: 404 })
   }
 
-  const updatedUser = await request.json()
+  const body = await request.json()
+  const requiredFields: (keyof UpdateUser)[] = [
+    'fullName',
+    'cpf',
+    'email',
+    'role'
+  ]
+
+  if (!hasRequiredFields<UpdateUser>(body, requiredFields)) {
+    return NextResponse.json(
+      { message: 'Missing required fields' },
+      { status: 400 }
+    )
+  }
+
+  const updatedUser: User = body as User
+  updatedUser.updatedAt = new Date().toISOString()
   await updateUser(userId, updatedUser)
 
   return new NextResponse(null, { status: 204 })
